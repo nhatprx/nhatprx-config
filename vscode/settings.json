@@ -235,45 +235,47 @@
             "notificationsErrorIcon.foreground": "#E06C75"
         },
         "terminal.background": "#161616",
-        "terminal.foreground": "#FAF9F5",
-        "terminalCursor.foreground": "#D97757",
+        "terminal.foreground": "#e5c7a9",
+        "terminalCursor.foreground": "#f6f7ec",
+        "terminalCursor.background": "#161616",
         "terminal.selectionBackground": "#2E2E2E",
-        "terminalCommandDecoration.defaultBackground": "#87867F",
-        "terminalCommandDecoration.successBackground": "#D97757",
-        "terminalCommandDecoration.errorBackground": "#E06C75",
-        "terminal.ansiBlack": "#111111",
-        "terminal.ansiRed": "#D97757",
-        "terminal.ansiGreen": "#98D86A",
-        "terminal.ansiYellow": "#E8A86C",
-        "terminal.ansiBlue": "#61AFEF",
-        "terminal.ansiMagenta": "#C678DD",
-        "terminal.ansiCyan": "#56C2B5",
-        "terminal.ansiWhite": "#FAF9F5",
-        "terminal.ansiBrightBlack": "#73726C",
-        "terminal.ansiBrightRed": "#E68B6E",
-        "terminal.ansiBrightGreen": "#B0E48A",
-        "terminal.ansiBrightYellow": "#F5E3C7",
-        "terminal.ansiBrightBlue": "#82C2F5",
-        "terminal.ansiBrightMagenta": "#D799E8",
-        "terminal.ansiBrightCyan": "#7AD4C9",
-        "terminal.ansiBrightWhite": "#FFFFFF"
+        "terminal.selectionForeground": "#e5c7a9",
+        "terminalCommandDecoration.defaultBackground": "#675f54",
+        "terminalCommandDecoration.successBackground": "#85c54c",
+        "terminalCommandDecoration.errorBackground": "#c94234",
+        "terminal.ansiBlack": "#121418",
+        "terminal.ansiRed": "#c94234",
+        "terminal.ansiGreen": "#85c54c",
+        "terminal.ansiYellow": "#f5ae2e",
+        "terminal.ansiBlue": "#1398b9",
+        "terminal.ansiMagenta": "#d0633d",
+        "terminal.ansiCyan": "#509552",
+        "terminal.ansiWhite": "#e5c6aa",
+        "terminal.ansiBrightBlack": "#675f54",
+        "terminal.ansiBrightRed": "#d97757",
+        "terminal.ansiBrightGreen": "#98e036",
+        "terminal.ansiBrightYellow": "#e0d561",
+        "terminal.ansiBrightBlue": "#5fdaff",
+        "terminal.ansiBrightMagenta": "#ff9269",
+        "terminal.ansiBrightCyan": "#84f088",
+        "terminal.ansiBrightWhite": "#f6f7ec"
     },
 
     // ==========================================
-    // CLAUDE CODE SYNTAX COLORS
+    // CUSTOM WARM EARTHY SYNTAX COLORS
     // ==========================================
     "editor.tokenColorCustomizations": {
         "[Dracula Theme]": {
             "comments": {
-                "foreground": "#87867F",
+                "foreground": "#675f54",
                 "fontStyle": "italic"
             },
-            "keywords": "#C678DD",
-            "functions": "#61AFEF",
-            "types": "#E8A86C",
-            "strings": "#98D86A",
-            "numbers": "#56C2B5",
-            "variables": "#FAF9F5",
+            "keywords": "#d97757",
+            "functions": "#5fdaff",
+            "types": "#f5ae2e",
+            "strings": "#85c54c",
+            "numbers": "#e0d561",
+            "variables": "#f6f7ec",
             "textMateRules": [
                 {
                     "scope": [
@@ -286,7 +288,7 @@
                         "storage.type.function.arrow"
                     ],
                     "settings": {
-                        "foreground": "#C678DD"
+                        "foreground": "#d97757"
                     }
                 },
                 {
@@ -296,7 +298,7 @@
                         "meta.function-call entity.name.function"
                     ],
                     "settings": {
-                        "foreground": "#61AFEF"
+                        "foreground": "#5fdaff"
                     }
                 },
                 {
@@ -306,20 +308,22 @@
                         "support.type",
                         "support.class",
                         "entity.other.inherited-class",
-                        "support.type.primitive"
+                        "support.type.primitive",
+                        "support.class.component"
                     ],
                     "settings": {
-                        "foreground": "#E8A86C"
+                        "foreground": "#f5ae2e"
                     }
                 },
                 {
                     "scope": [
                         "string",
                         "string.quoted",
-                        "string.template"
+                        "string.template",
+                        "entity.name.tag"
                     ],
                     "settings": {
-                        "foreground": "#98D86A"
+                        "foreground": "#85c54c"
                     }
                 },
                 {
@@ -327,24 +331,84 @@
                         "constant.numeric",
                         "constant.language.boolean",
                         "constant.language.null",
-                        "constant.language.undefined"
+                        "constant.language.undefined",
+                        "constant.other"
                     ],
                     "settings": {
-                        "foreground": "#56C2B5"
+                        "foreground": "#e0d561"
+                    }
+                },
+                {
+                    "scope": [
+                        "variable.parameter"
+                    ],
+                    "settings": {
+                        "foreground": "#ff9269"
+                    }
+                },
+                {
+                    "scope": [
+                        "variable.other.property",
+                        "support.type.property-name",
+                        "entity.other.attribute-name",
+                        "meta.object-literal.key"
+                    ],
+                    "settings": {
+                        "foreground": "#e5c6aa"
                     }
                 },
                 {
                     "scope": [
                         "variable",
-                        "variable.parameter",
                         "variable.other.readwrite",
-                        "variable.other.property",
-                        "variable.other.object",
-                        "punctuation.definition.template-expression",
-                        "keyword.operator"
+                        "variable.other.object"
                     ],
                     "settings": {
-                        "foreground": "#FAF9F5"
+                        "foreground": "#f6f7ec"
+                    }
+                },
+                {
+                    "scope": [
+                        "punctuation",
+                        "keyword.operator",
+                        "meta.brace",
+                        "punctuation.definition.template-expression"
+                    ],
+                    "settings": {
+                        "foreground": "#8f8578"
+                    }
+                },
+                {
+                    "scope": [
+                        "source.env"
+                    ],
+                    "settings": {
+                        "foreground": "#85c54c"
+                    }
+                },
+                {
+                    "scope": [
+                        "variable.other.env"
+                    ],
+                    "settings": {
+                        "foreground": "#f5ae2e"
+                    }
+                },
+                {
+                    "scope": [
+                        "keyword.operator.assignment.env"
+                    ],
+                    "settings": {
+                        "foreground": "#8f8578"
+                    }
+                },
+                {
+                    "scope": [
+                        "string.interpolated.env",
+                        "punctuation.definition.variable.env"
+                    ],
+                    "settings": {
+                        "foreground": "#5fdaff"
                     }
                 }
             ]
@@ -354,20 +418,25 @@
         "[Dracula Theme]": {
             "enabled": true,
             "rules": {
-                "function": "#61AFEF",
-                "method": "#61AFEF",
-                "type": "#E8A86C",
-                "interface": "#E8A86C",
-                "class": "#E8A86C",
-                "typeParameter": "#E8A86C",
-                "enum": "#E8A86C",
-                "variable": "#FAF9F5",
-                "parameter": "#FAF9F5",
-                "property": "#FAF9F5",
-                "number": "#56C2B5",
-                "string": "#98D86A",
-                "keyword": "#C678DD",
-                "comment": "#87867F"
+                "keyword": "#d97757",
+                "function": "#5fdaff",
+                "method": "#5fdaff",
+                "type": "#f5ae2e",
+                "interface": "#f5ae2e",
+                "class": "#f5ae2e",
+                "typeParameter": "#f5ae2e",
+                "enum": "#f5ae2e",
+                "string": "#85c54c",
+                "number": "#e0d561",
+                "enumMember": "#e0d561",
+                "parameter": "#ff9269",
+                "property": "#e5c6aa",
+                "variable": "#f6f7ec",
+                "operator": "#8f8578",
+                "comment": {
+                    "foreground": "#675f54",
+                    "italic": true
+                }
             }
         }
     },

@@ -27,7 +27,7 @@ precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats ' %F{magenta}(%b)%f'
 setopt PROMPT_SUBST
 
-PROMPT='%F{red}%n%f %F{blue}%~%f${vcs_info_msg_0_} %F{red}❯%f '
+PROMPT='%F{#D97757}%n%f %F{blue}%~%f${vcs_info_msg_0_} %F{#D97757}❯%f '
 
 # =================================
 # AUTO ENGLISH LAYOUT IN TERMINAL
