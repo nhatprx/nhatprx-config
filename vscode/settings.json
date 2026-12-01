@@ -20,7 +20,7 @@
     // ==========================================
     // EDITOR FONT
     // ==========================================
-    "editor.fontFamily": "'Anthropic Mono Web', monospace",
+    "editor.fontFamily": "'JetBrains Mono', monospace",
     "editor.fontSize": 12.5,
     "editor.fontWeight": "400",
     "editor.fontLigatures": true,
@@ -57,7 +57,7 @@
     // ==========================================
     // TERMINAL FONT
     // ==========================================
-    "terminal.integrated.fontFamily": "'Anthropic Mono Web', 'SF Mono', Menlo, monospace",
+    "terminal.integrated.fontFamily": "'JetBrains Mono', monospace",
     "terminal.integrated.fontSize": 13,
     "terminal.integrated.fontWeight": "400",
     "terminal.integrated.fontWeightBold": "600",
@@ -396,9 +396,9 @@
     "workbench.secondarySideBar.defaultVisibility": "hidden",
 
     // ==========================================
-    // MARKDOWN PREVIEW (ANTHROPIC SANS + SERIF HEADINGS)
+    // MARKDOWN PREVIEW (JETBRAINS MONO + SERIF HEADINGS)
     // ==========================================
-    "markdown.preview.fontFamily": "'Anthropic Mono Web', 'SF Mono', Menlo, monospace",
+    "markdown.preview.fontFamily": "'JetBrains Mono', monospace",
     "markdown.preview.fontSize": 12,
 
     // ==========================================

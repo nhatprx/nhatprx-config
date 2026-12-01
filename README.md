@@ -12,8 +12,7 @@ Bộ cấu hình tùy chỉnh toàn diện cho **VS Code (`Code`)** và **Zsh Te
   - `Cmd + O`: mở file/folder từ Finder (gỡ xung đột với IntelliJ Keybindings).
   - `` Cmd + ` ``: bật/tắt Terminal.
 - **Font chữ (`fonts/`)**:
-  - `Anthropic Mono Web` (+ Italic) cho Editor, Terminal và nội dung Markdown Preview (`fontSize: 12`).
-  - Riêng Heading Markdown (`h1` – `h6`) dùng font có chân (`Anthropic Serif` / `New York`, `font-weight: 500`).
+  - `JetBrains Mono` đồng bộ cho Editor, Terminal và toàn bộ Markdown Preview (`fontSize: 12`).
 - **Logo & Tên app (`assets/watermark/`)**:
   - Thay logo watermark mặc định bằng biểu tượng trong suốt.
   - Đổi tên app & menu (`About Code` / `Quit Code`) thành `Code`.

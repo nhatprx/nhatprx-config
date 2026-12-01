@@ -13,9 +13,9 @@ for arg in "$@"; do
   esac
 done
 
-echo "==> 1. Cài đặt font Anthropic Mono Web..."
+echo "==> 1. Cài đặt font JetBrains Mono..."
 mkdir -p "$FONTS_DIR"
-cp -f "$SCRIPT_DIR"/fonts/*.otf "$FONTS_DIR/"
+cp -f "$SCRIPT_DIR"/fonts/*.ttf "$FONTS_DIR/"
 
 echo "==> 2. Áp dụng settings.json và keybindings.json..."
 mkdir -p "$VSCODE_USER_DIR"
@@ -49,27 +49,7 @@ if [ -n "$APP_PATH" ]; then
     fi
   done
 
-  echo "==> 5. Áp dụng Heading font có chân (font-weight: 500) cho Markdown Preview..."
-  MD_CSS="$APP_PATH/Contents/Resources/app/extensions/markdown-language-features/media/markdown.css"
-  if [ -f "$MD_CSS" ]; then
-    [ ! -f "$MD_CSS.bak" ] && cp "$MD_CSS" "$MD_CSS.bak"
-    python3 - "$MD_CSS" << 'PYEOF'
-import sys, re
-path = sys.argv[1]
-s = open(path).read()
-new_block = """h1, h2, h3, h4, h5, h6 {
-\tfont-family: 'Anthropic Serif Web', 'Anthropic Serif', 'New York', Georgia, serif;
-\tfont-weight: 500;
-\tmargin-top: 24px;
-\tmargin-bottom: 16px;
-\tline-height: 1.25;
-}"""
-s2 = re.sub(r"h1,\s*h2,\s*h3,\s*h4,\s*h5,\s*h6\s*\{[^}]*\}", new_block, s, count=1)
-open(path, "w").write(s2)
-PYEOF
-  fi
-
-  echo "==> 6. Đổi tên hiển thị menu thành 'Code' trong product.json..."
+  echo "==> 5. Đổi tên hiển thị menu thành 'Code' trong product.json..."
   PRODUCT_JSON="$APP_PATH/Contents/Resources/app/product.json"
   if [ -f "$PRODUCT_JSON" ]; then
     [ ! -f "$PRODUCT_JSON.bak" ] && cp "$PRODUCT_JSON" "$PRODUCT_JSON.bak"
