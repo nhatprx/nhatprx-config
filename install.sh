@@ -108,7 +108,7 @@ end = "# <<< nhatprx-vscode-config <<<"
 block = f"{start}\n{snippet}\n{end}"
 pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
 if pattern.search(zshrc):
-    zshrc = pattern.sub(block, zshrc)
+    zshrc = pattern.sub(lambda _: block, zshrc)
 else:
     if zshrc and not zshrc.endswith("\n"):
         zshrc += "\n"
