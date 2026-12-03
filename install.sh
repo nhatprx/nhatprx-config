@@ -95,6 +95,41 @@ else
   echo "⚠️  Chưa có swiftc (Xcode Command Line Tools) — bỏ qua bước biên dịch ime-ctrl."
 fi
 
+echo "==> 8b. Cài profile màu 'Claude' cho macOS Terminal.app..."
+if command -v swift >/dev/null 2>&1; then
+  PROFILE_DIR="$(mktemp -d)"
+  swift "$SCRIPT_DIR/terminal/make_profile.swift" "$PROFILE_DIR/Claude.terminal" >/dev/null
+  python3 - "$PROFILE_DIR/Claude.terminal" << 'PYEOF'
+import plistlib, subprocess, sys
+profile = plistlib.load(open(sys.argv[1], "rb"))
+domain = "com.apple.Terminal"
+raw = subprocess.run(["defaults", "export", domain, "-"], capture_output=True).stdout
+prefs = plistlib.loads(raw) if raw else {}
+prefs.setdefault("Window Settings", {})["Claude"] = profile
+prefs["Default Window Settings"] = "Claude"
+prefs["Startup Window Settings"] = "Claude"
+subprocess.run(["defaults", "import", domain, "-"], input=plistlib.dumps(prefs), check=True)
+PYEOF
+  if pgrep -xq Terminal; then
+    # Terminal đang chạy sẽ không thấy profile ghi qua defaults: cho Terminal tự import file.
+    open -a Terminal "$PROFILE_DIR/Claude.terminal"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      osascript -e 'tell application "Terminal" to get settings set "Claude"' >/dev/null 2>&1 && break
+      sleep 0.5
+    done
+    osascript -e 'tell application "Terminal" to set default settings to settings set "Claude"' \
+              -e 'tell application "Terminal" to set startup settings to settings set "Claude"' \
+              -e 'tell application "Terminal" to repeat with w in windows
+                    repeat with t in tabs of w
+                      set current settings of t to settings set "Claude"
+                    end repeat
+                  end repeat' >/dev/null 2>&1 || true
+  fi
+  rm -rf "$PROFILE_DIR"
+else
+  echo "⚠️  Chưa có swift — bỏ qua bước tạo profile Terminal.app."
+fi
+
 echo "==> 9. Cập nhật ~/.zshrc..."
 ZSHRC="$HOME/.zshrc"
 touch "$ZSHRC"
