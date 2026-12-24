@@ -35,21 +35,7 @@ elif [ -d "/Applications/Visual Studio Code.app" ]; then
 fi
 
 if [ -n "$APP_PATH" ]; then
-  echo "==> 4. Áp dụng logo watermark..."
-  for TARGET_DIR in \
-    "$APP_PATH/Contents/Resources/app/out/media" \
-    "$APP_PATH/Contents/Resources/app/out/vs/workbench/browser/parts/editor/media"
-  do
-    if [ -d "$TARGET_DIR" ]; then
-      mkdir -p "$TARGET_DIR/letterpress-backup"
-      for f in letterpress-dark.svg letterpress-light.svg letterpress-hcDark.svg letterpress-hcLight.svg; do
-        [ ! -f "$TARGET_DIR/letterpress-backup/$f" ] && [ -f "$TARGET_DIR/$f" ] && cp "$TARGET_DIR/$f" "$TARGET_DIR/letterpress-backup/$f"
-        cp -f "$SCRIPT_DIR/assets/watermark/$f" "$TARGET_DIR/$f"
-      done
-    fi
-  done
-
-  echo "==> 5. Đổi tên hiển thị menu thành 'Code' trong product.json..."
+  echo "==> 4. Đổi tên hiển thị menu thành 'Code' trong product.json..."
   PRODUCT_JSON="$APP_PATH/Contents/Resources/app/product.json"
   if [ -f "$PRODUCT_JSON" ]; then
     [ ! -f "$PRODUCT_JSON.bak" ] && cp "$PRODUCT_JSON" "$PRODUCT_JSON.bak"
@@ -63,7 +49,7 @@ json.dump(data, open(path, "w"), indent="\t")
 PYEOF
   fi
 
-  echo "==> 7. Cập nhật nhãn Dock thành 'Code' (nếu có)..."
+  echo "==> 5. Cập nhật nhãn Dock thành 'Code' (nếu có)..."
   python3 - << 'PYEOF'
 import plistlib, os
 dock_plist = os.path.expanduser("~/Library/Preferences/com.apple.dock.plist")
@@ -87,7 +73,7 @@ else
   echo "⚠️  Không tìm thấy Code.app hoặc Visual Studio Code.app trong /Applications — bỏ qua bước patch app."
 fi
 
-echo "==> 8. Biên dịch tool auto-English IME (~/.local/bin/ime-ctrl)..."
+echo "==> 6. Biên dịch tool auto-English IME (~/.local/bin/ime-ctrl)..."
 mkdir -p "$BIN_DIR"
 if command -v swiftc >/dev/null 2>&1; then
   swiftc -O "$SCRIPT_DIR/zsh/ime_ctrl.swift" -o "$BIN_DIR/ime-ctrl"
@@ -95,7 +81,7 @@ else
   echo "⚠️  Chưa có swiftc (Xcode Command Line Tools) — bỏ qua bước biên dịch ime-ctrl."
 fi
 
-echo "==> 8b. Cài profile màu 'Claude' cho macOS Terminal.app..."
+echo "==> 7. Cài profile màu 'Claude' cho macOS Terminal.app..."
 if command -v swift >/dev/null 2>&1; then
   PROFILE_DIR="$(mktemp -d)"
   swift "$SCRIPT_DIR/terminal/make_profile.swift" "$PROFILE_DIR/Claude.terminal" >/dev/null
@@ -130,7 +116,7 @@ else
   echo "⚠️  Chưa có swift — bỏ qua bước tạo profile Terminal.app."
 fi
 
-echo "==> 9. Cập nhật ~/.zshrc..."
+echo "==> 8. Cập nhật ~/.zshrc..."
 ZSHRC="$HOME/.zshrc"
 touch "$ZSHRC"
 python3 - "$ZSHRC" "$SCRIPT_DIR/zsh/zshrc-snippet.zsh" << 'PYEOF'
@@ -152,7 +138,7 @@ open(zshrc_path, "w").write(zshrc)
 PYEOF
 
 if [ "$INSTALL_EXTENSIONS" = true ]; then
-  echo "==> 10. Cài đặt danh sách extensions..."
+  echo "==> 9. Cài đặt danh sách extensions..."
   CODE_CLI="${APP_PATH}/Contents/Resources/app/bin/code"
   if [ -x "$CODE_CLI" ]; then
     while IFS= read -r ext; do
@@ -168,4 +154,4 @@ fi
 echo ""
 echo "✅ Hoàn tất! Hãy chạy:"
 echo "   1. source ~/.zshrc"
-echo "   2. Tắt hẳn Code (Cmd + Q) rồi mở lại để áp dụng toàn bộ giao diện & logo."
+echo "   2. Tắt hẳn Code (Cmd + Q) rồi mở lại để áp dụng toàn bộ giao diện."
