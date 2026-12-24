@@ -158,6 +158,8 @@ if [ "$INSTALL_EXTENSIONS" = true ]; then
     while IFS= read -r ext; do
       [ -n "$ext" ] && "$CODE_CLI" --install-extension "$ext" --force || true
     done < "$SCRIPT_DIR/vscode/extensions.txt"
+    # Extension Pack for Java tự kéo theo extension Copilot này
+    "$CODE_CLI" --uninstall-extension vscjava.migrate-java-to-azure || true
   else
     echo "⚠️  Không tìm thấy CLI code tại $CODE_CLI"
   fi

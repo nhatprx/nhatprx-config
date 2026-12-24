@@ -61,7 +61,6 @@ twxs.cmake
 usernamehw.errorlens
 vaughan.rdoc-readme
 vmware.vscode-spring-boot
-vscjava.migrate-java-to-azure
 vscjava.vscode-gradle
 vscjava.vscode-java-debug
 vscjava.vscode-java-dependency

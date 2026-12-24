@@ -8,7 +8,6 @@
     "workbench.navigationControl.enabled": false,
     "window.commandCenter": false,
     "window.title": "${dirty}${activeEditorShort}${separator}${rootName}${separator}Code",
-    "chat.titleBar.openInAgentsWindow.enabled": false,
     "workbench.browser.showInTitleBar": false,
     "workbench.startupEditor": "none",
 
@@ -83,7 +82,7 @@
     "terminal.integrated.scrollback": 10000,
     "terminal.integrated.copyOnSelection": false,
     "terminal.integrated.rightClickBehavior": "default",
-    "terminal.integrated.minimumContrastRatio": 1,
+    "terminal.integrated.minimumContrastRatio": 4.5,
     "terminal.integrated.drawBoldTextInBrightColors": true,
 
     // ==========================================
@@ -453,10 +452,8 @@
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 1000,
     "workbench.activityBar.location": "top",
-    "chat.viewSessions.orientation": "stacked",
     "git.enableSmartCommit": true,
     "git.confirmSync": false,
-    "chat.permissions.default": "autopilot",
     "update.mode": "none",
     "claudeCode.preferredLocation": "panel",
 
@@ -471,10 +468,7 @@
     "markdown.preview.fontSize": 12,
 
     // ==========================================
-    // HIDE COPILOT CHAT, KEEP INLINE SUGGESTIONS
+    // TẮT TOÀN BỘ COPILOT VÀ CHAT CỦA VS CODE
     // ==========================================
-    "chat.agent.enabled": false,
-    "chat.statusBarEntry": false,
-    "chat.titleBar.signIn.enabled": false,
-    "editor.inlineSuggest.enabled": true
+    "chat.disableAIFeatures": true
 }
